@@ -4,7 +4,7 @@
     "type": "git",
     "url": "https://github.com/tos-analytics/react-native-sketch-canvas"
   },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": [
     "index.js",
     "index.d.ts",
