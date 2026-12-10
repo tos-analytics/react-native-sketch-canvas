@@ -41,7 +41,6 @@ public class SketchCanvas extends View {
     private SketchData mCurrentPath = null;
 
     private ThemedReactContext mContext;
-    private boolean mDisableHardwareAccelerated = false;
 
     private Paint mPaint = new Paint();
     private Bitmap mDrawingBitmap = null, mTranslucentDrawingBitmap = null;
@@ -186,11 +185,6 @@ public class SketchCanvas extends View {
     public void newPath(int id, int strokeColor, float strokeWidth) {
         mCurrentPath = new SketchData(id, strokeColor, strokeWidth);
         mPaths.add(mCurrentPath);
-        boolean isErase = strokeColor == Color.TRANSPARENT;
-        if (isErase && mDisableHardwareAccelerated == false) {
-            mDisableHardwareAccelerated = true;
-            setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-        }
         invalidateCanvas(true);
     }
 
@@ -218,11 +212,6 @@ public class SketchCanvas extends View {
         if (!exist) {
             SketchData newPath = new SketchData(id, strokeColor, strokeWidth, points);
             mPaths.add(newPath);
-            boolean isErase = strokeColor == Color.TRANSPARENT;
-            if (isErase && mDisableHardwareAccelerated == false) {
-                mDisableHardwareAccelerated = true;
-                setLayerType(View.LAYER_TYPE_SOFTWARE, null);
-            }
             newPath.draw(mDrawingCanvas);
             invalidateCanvas(true);
         }
