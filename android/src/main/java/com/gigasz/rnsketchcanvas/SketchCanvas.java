@@ -189,6 +189,10 @@ public class SketchCanvas extends View {
     }
 
     public void addPoint(float x, float y) {
+        if (getWidth() <= 0 || getHeight() <= 0) {
+            return;
+        }
+
         Rect updateRect = mCurrentPath.addPoint(new PointF(x, y));
 
         if (mCurrentPath.isTranslucent) {
