@@ -192,6 +192,10 @@ public class SketchCanvas extends View {
         Rect updateRect = mCurrentPath.addPoint(new PointF(x, y));
 
         if (mCurrentPath.isTranslucent) {
+            if (mTranslucentDrawingCanvas == null) {
+                mTranslucentDrawingBitmap = Bitmap.createBitmap(getWidth(), getHeight(), Bitmap.Config.ARGB_8888);
+                mTranslucentDrawingCanvas = new Canvas(mTranslucentDrawingBitmap);
+            }
             mTranslucentDrawingCanvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.MULTIPLY);
             mCurrentPath.draw(mTranslucentDrawingCanvas);
         } else {
@@ -237,7 +241,9 @@ public class SketchCanvas extends View {
         if (mCurrentPath != null) {
             if (mCurrentPath.isTranslucent) {
                 mCurrentPath.draw(mDrawingCanvas);
-                mTranslucentDrawingCanvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.MULTIPLY);
+                if (mTranslucentDrawingCanvas != null) {
+                    mTranslucentDrawingCanvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.MULTIPLY);
+                }
             }
             mCurrentPath = null;
         }
@@ -294,12 +300,13 @@ public class SketchCanvas extends View {
         super.onSizeChanged(w, h, oldw, oldh);
 
         if (getWidth() > 0 && getHeight() > 0) {
+            mDrawingCanvas = null;
+            mDrawingBitmap = null;
+            mTranslucentDrawingCanvas = null;
+            mTranslucentDrawingBitmap = null;
             mDrawingBitmap = Bitmap.createBitmap(getWidth(), getHeight(),
                 Bitmap.Config.ARGB_8888);
             mDrawingCanvas = new Canvas(mDrawingBitmap);
-            mTranslucentDrawingBitmap = Bitmap.createBitmap(getWidth(), getHeight(),
-                    Bitmap.Config.ARGB_8888);
-            mTranslucentDrawingCanvas = new Canvas(mTranslucentDrawingBitmap);
 
             for(CanvasText text: mArrCanvasText) {
                 PointF position = new PointF(text.position.x, text.position.y);
